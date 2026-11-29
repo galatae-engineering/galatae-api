@@ -58,7 +58,6 @@ class Robot:
       history+=message+"\n"
       message=self._wait_for_message()
       
-
     if message == "error":
       raise Exception(history)
 
@@ -185,17 +184,14 @@ class Robot:
     return success
 
   def open_gripper(self,extra_degrees=0):
-    pass
-    """
-    gcode="M101"
-    if(extra_degrees!=0):
-      gcode+="P"+str(extra_degrees)
-    self.send_message_and_wait_conf(gcode)
-    """
+    self.update_absolute_distance_mode(True)
+    self.send_message_and_wait_conf("G1C45")
 
   def close_gripper(self,extra_degrees=0):
-    pass
-    #self.send_message_and_wait_conf("M100P"+str(extra_degrees))
+    self.update_absolute_distance_mode(True)
+    self.send_message_and_wait_conf("G38.2C-20")
+    self.update_absolute_distance_mode(False)
+    self.send_message_and_wait_conf("G1C-"+str(round(extra_degrees,2)))
 
   def calibrate_gripper(self):
     self.send_message_and_wait_conf("$H")

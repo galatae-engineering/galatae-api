@@ -9,23 +9,61 @@ try:
 except:
   pass
 
-class Robot:
-  def __init__(self,debug=False):
-    self.absolute_distance_mode=True
-    self.debug=debug
+#class Robot:
+ # def __init__(self,debug=False):
+  #  self.absolute_distance_mode=True
+  #  self.debug=debug
 
-    port_name=None
-    ports = list(serial.tools.list_ports.comports())
-    for p in ports:
-      if(p.description=="Giga"):
-        port_name=p.device
-    
-    if(port_name==None):
-      print("Error, no arduino found")
+  # port_name=None
+  # ports = list(serial.tools.list_ports.comports())
+    #print(ports)
+  # for p in ports:
+  #   print(p.device, "-", p.description, "-", p.manufacturer)
+  #   if(p.description=="Giga" or p.device=="COM3"):
+  #     port_name=p.device
 
-    self.arduino=serial.Serial(port=port_name, baudrate=115200, timeout=0.1)
-    time.sleep(2)
+  #  if(port_name==None):
+  #   print("Error, no arduino found")
+
+  #  self.arduino=serial.Serial(port=port_name, baudrate=115200, timeout=0.1)
+  #  time.sleep(2)
     #self.reset_and_home_joints()
+class Robot:
+  ARDUINO_VID = 0x2341
+  GIGA_PID = 0x0266  # verify with debug=True if detection fails
+
+  def __init__(self, port=None, debug=False):
+    self.absolute_distance_mode = True
+    self.debug = debug
+
+    port_name = port  # lets the user force a port: Robot("COM5")
+    board_name = "manually specified port" if port else None
+
+    if port_name is None:
+      ports = list(serial.tools.list_ports.comports())
+    for p in ports:
+        if debug:
+          print(p.device, "-", p.description, "-", p.manufacturer,
+                  "-", hex(p.vid or 0), hex(p.pid or 0))
+          # Exact match: Arduino GIGA
+        if p.vid == self.ARDUINO_VID and p.pid == self.GIGA_PID:
+          port_name = p.device
+          board_name = "Arduino GIGA"
+          break
+          # Fallback: any Arduino-made board
+        if p.vid == self.ARDUINO_VID and port_name is None:
+          port_name = p.device
+          board_name = "Arduino board"
+
+    if port_name is None:
+      raise RuntimeError("No Arduino found. Is it plugged in? "
+                           "You can also pass the port manually: Robot('COM5')")
+
+    print(f"Arduino found: {board_name} on {port_name}")
+
+    self.arduino = serial.Serial(port=port_name, baudrate=115200, timeout=0.1)
+    time.sleep(2)
+      # self.reset_and_home_joints()
 
   def _read_message(self):
     a=self.arduino.readline()
@@ -58,6 +96,7 @@ class Robot:
       history+=message+"\n"
       message=self._wait_for_message()
       
+
     if message == "error":
       raise Exception(history)
 
@@ -184,14 +223,17 @@ class Robot:
     return success
 
   def open_gripper(self,extra_degrees=0):
-    self.update_absolute_distance_mode(True)
-    self.send_message_and_wait_conf("G1C45")
+    pass
+    """
+    gcode="M101"
+    if(extra_degrees!=0):
+      gcode+="P"+str(extra_degrees)
+    self.send_message_and_wait_conf(gcode)
+    """
 
   def close_gripper(self,extra_degrees=0):
-    self.update_absolute_distance_mode(True)
-    self.send_message_and_wait_conf("G38.2C-20")
-    self.update_absolute_distance_mode(False)
-    self.send_message_and_wait_conf("G1C-"+str(round(extra_degrees,2)))
+    pass
+    #self.send_message_and_wait_conf("M100P"+str(extra_degrees))
 
   def calibrate_gripper(self):
     self.send_message_and_wait_conf("$H")

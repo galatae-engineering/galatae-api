@@ -44,7 +44,7 @@ Téléchargez galatae-api:
 
 ![](images/image5.png)
 
-Téléchargez les différentes library dont on aura besoin dans le code :
+Téléchargez les différentes librairies dont on aura besoin dans le code :
 
 - pyserial
 - kivy
@@ -123,9 +123,9 @@ Avant d'aller plus loin, il est important de comprendre certains concepts :
 
 - **Les API Galatae** traduisent les commandes Python en G-code, les envoient au robot par communication série via le câble USB.
 
-- **Le robot** reçoit le G-code, l'exécute, puis prévient le Raspberry Pi que c'est fait.
+- **Le robot** reçoit le G-code, l'exécute, puis prévient l'ordinateur que c'est fait'.
 
-Par exemple, `r.go_to_pose([400, 300, 200, 180, 45])` envoie G1X400Y300Z200A180B45 à l'Arduino. Celui-ci calcule la cinématique inverse, puis la façon de bouger les moteurs pour atteindre cette position. Une fois arrivé, il envoie « ok » au Raspberry Pi : le programme Python sait alors qu'il peut passer à la commande suivante.
+Par exemple, `r.go_to_pose([400, 300, 200, 180, 45])` envoie G1X400Y300Z200A180B45 à l'Arduino. Celui-ci calcule la cinématique inverse, puis la façon de bouger les moteurs pour atteindre cette position. Une fois arrivé, il envoie « ok » à l'ordinateur : le programme Python sait alors qu'il peut passer à la commande suivante.
 
 La liste des commandes GCODE se trouve sur le Github, mais il n’est pas nécessaire de les connaître si on programme le robot en Python.
 
@@ -197,7 +197,7 @@ Bien sûr, il est plus utile de pouvoir définir soi-même ses positions.
 
 Vérifiez que le robot est bien en position repos, puis lancez le programme « teleoperate Robot ».
 
-> lancez « teleoperate Robot » uniquement si le robot est bien en position repos. 
+> Lancez « teleoperate Robot » uniquement si le robot est bien en position repos. 
 
 Téléchargez le code sur github :
 
@@ -223,4 +223,4 @@ Idées de défis:
 
 - Reconnaissance de gestes : contrôler le robot avec sa main devant la webcam (MediaPipe).
 
-⚠ Attention, lorsque vous terminez, débranchez le câble de l'alimentation.
+>⚠ Attention, lorsque vous terminez, débranchez le câble de l'alimentation.

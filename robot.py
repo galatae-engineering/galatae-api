@@ -222,18 +222,18 @@ class Robot:
 
     return success
 
-  def open_gripper(self,extra_degrees=0):
-    pass
-    """
-    gcode="M101"
-    if(extra_degrees!=0):
-      gcode+="P"+str(extra_degrees)
-    self.send_message_and_wait_conf(gcode)
-    """
+  def open_gripper(self):
+    self.update_absolute_distance_mode(True)
+    self.send_message_and_wait_conf("G1C45")
 
   def close_gripper(self,extra_degrees=0):
-    pass
-    #self.send_message_and_wait_conf("M100P"+str(extra_degrees))
+    self.update_absolute_distance_mode(True)
+    try:
+      self.send_message_and_wait_conf("G38.2C0")
+    except:
+      pass
+    self.update_absolute_distance_mode(False)
+    self._move([0,0,0,0,0,-extra_degrees])
 
   def calibrate_gripper(self):
     self.send_message_and_wait_conf("$H")

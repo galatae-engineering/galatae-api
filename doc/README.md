@@ -22,8 +22,9 @@ Avant de lancer un programme, il est très important de placer le bras robotique
 | **Danger** : placez toujours le robot en position repos avant de lancer un programme. Sinon, le robot risque de ne pas savoir où il est et de faire des mouvements imprévisibles. |
 |-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 
-![robot profile.png](images/image1.png)
-
+<div align="center">
+<img src="images/image1.png" alt="Robot en position repos" width="400">
+</div>
 Placez les 3 capteurs à effet Hall proches de leur aimant (voir photos). Afin que le robot puisse le retrouver durant le « homing ».
 
 ![sensors.png](images/image2.png)

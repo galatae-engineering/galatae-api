@@ -42,7 +42,7 @@ Moves the arm to an absolute `pose` (`[x, y, z, pitch, roll, gripper_angle (opti
 ### `linear_move_to_pose(pose)`
 Moves the arm in a straight line from its current pose to target pose `pose`, by breaking the path into small incremental steps and calling `go_to_pose` for each one.
 
-### `go_to_foetus_pos()`
+### `go_to_sleep_pos()`
 Moves the arm to its compact "foetus"/folded rest position (`G28`).
 
 ### `get_tool_pose()`
@@ -72,23 +72,14 @@ Moves the arm by a relative offset (`pose`) from its current position.
 ### `linear_probe(pose)`
 Moves in a straight line from the current pose toward `pose`, probing at each intermediate step, and stops as soon as contact is detected (or the target is reached). Returns `True` if contact was detected.
 
-### `open_gripper(extra_degrees=0)`
-Opens the gripper. An optional `extra_degrees` value can be added to open it further than the default position.
+### `open_gripper()`
+Opens the gripper to a typical 45° (each finger moves 45° from closed position).
 
 ### `close_gripper(extra_degrees=0)`
-Closes the gripper. An optional `extra_degrees` value can be added to the closing angle.
-
-### `calibrate_gripper()`
-Homes/calibrates the gripper (sends `$H`).
-
-
-
-
+Closes the gripper un till the sensor detects something. An optional `extra_degrees` value can be added to close a bit further.
 
 ### `reset_angles(angles)`
 Overrides the current joint angle values without moving the arm (`G92`), effectively re-zeroing the reported position.
-
-
 
 ### `show_video()`
 Opens the default camera (via OpenCV) and displays a live video feed in a window. Press `q` to close it. Does nothing but print a message if no camera is available.

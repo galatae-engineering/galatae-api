@@ -170,7 +170,7 @@ def main():
     # Pick
     r.go_to_pose(above(pick_pose, safe_height))  # Move above the object
     r.go_to_pose(pick_pose)  # Move down to the object
-    r.close_gripper(35)  # Grasp the object
+    r.close_gripper(10)  # Grasp the object
     r.go_to_pose(above(pick_pose, safe_height))  # Lift the object
     print("Picked at:", r.get_tool_pose())
 

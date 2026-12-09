@@ -11,7 +11,7 @@
 
 1.  Vérifiez que les deux connecteurs soient bien enfoncés.
 
-> ⚠ Attention si vous avez des doutes ou vous déconnectez un des câbles du robot, demandez de l’aide à un des responsables directement.
+> **⚠ Attention** si vous avez des doutes sur les connexions ou si vous déconnectez un des câbles du robot, demandez de l’aide à un des responsables directement. Une mauvaise connexion peut brûler le mirco-contrôleur.
 
 ## Chapitre 2 : Mon premier programme
 
@@ -28,7 +28,7 @@ Placez les 3 capteurs à effet Hall proches de leur aimant (voir photos). Afin q
 
 ![sensors.png](images/image2.png)
 
-⚠ Attention, pour le capteur à la base du robot, il faudrait bien faire attention à ce que l’aimant soit du côté arrière (côté boitier GALATAE). Dans l’image de gauche le robot est dans la bonne direction.
+> **⚠ Attention**, pour le capteur à la base du robot, il faudrait bien faire attention à ce que l’aimant soit du côté arrière (côté boitier GALATAE). Dans l’image de gauche le robot est dans la bonne direction.
 
 <div align="center">
   <img src="images/z_axe_magnet.jpeg" alt="Robot en position repos" width="400">
@@ -70,7 +70,7 @@ r = Robot()
 r.reset()
 r.home()
 r.set_joint_speed(20) # deg/sec
-r.go_to_pose([400, 300, 200, 180, 45]) # [x, y, z, pitch, roll] (mm and deg)
+r.go_to_pose([400, 300, 200, 180, 45]) # [x, y, z (mm), pitch, roll, gripper_angle (deg)]
 print(r.get_tool_pose())
 r.go_to_sleep_pos()
 r.disable_motors()
@@ -93,25 +93,25 @@ Il faut que vous adaptiez la trajectoire de où vous avez téléchargé l’API 
 
 Dans votre IDE, cliquez sur **Run Python File**. Vous devriez voir le robot bouger.
 
-⚠ Attention, avant de commencer à appuyer sur les boutons, attendre 30 secondes que le robot se calibre.
+> **⚠ Attention**, avant de commencer à appuyer sur les boutons, attendre 30 secondes que le robot se calibre.
 
 ## Le code décortiqué
 
 - from robot import Robot et r = Robot() : établit une communication série avec le robot et créent l'objet r qui sert à le commander.
 
-- `r.reset()` : remise à zéro des variables internes du robot (vitesse etc).
+- `r.reset()` : remise à défaut des variables internes du robot (vitesse etc).
 
 - `r.home()` : met le robot dans une position connue. Toutes les positions suivantes vont être calculées sur base de celle-ci.
 
 - `r.set_joint_speed(20)` : vitesse des articulations, en degrés par seconde.
 
-- `r.go_to_pose([400, 300, 200, 180, 45, 45])` : déplace l'outil à la position [x, y, z (mm), pitch, roll, gripper_angle (degrés)]. Le gripper_angle ast l'angle parcouru par chaque doigt de la pince par rapport à sa position fermée.
+- `r.go_to_pose([400, 300, 200, 180, 45, 45])` : déplace l'outil à la position [x, y, z (mm), pitch, roll, gripper_angle (deg)]. Le gripper_angle ast l'angle parcouru par chaque doigt de la pince par rapport à sa position fermée.
 
-- `print(r.get_tool_pose())` : affiche la position actuelle de l'outil.
+- `print(r.get_tool_pose())` : affiche la position actuelle de du robot.
 
 - `r.go_to_sleep_pos()` : ramène le robot en position repliée.
 
-- `r.disable_motors()` : coupe les moteurs afin de diminuer la consommation et de pouvoir bouger le robot à la main.
+- `r.disable_motors()` : coupe les moteurs afin de pouvoir bouger le robot à la main et de réduire la consommation électrique.
 
 ### Comment ça fonctionne
 

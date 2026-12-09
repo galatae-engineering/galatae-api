@@ -228,12 +228,7 @@ class Robot:
 
   def close_gripper(self,extra_degrees=0):
     self.update_absolute_distance_mode(True)
-    try:
-      self.send_message_and_wait_conf("G38.2C0")
-    except:
-      pass
-    self.update_absolute_distance_mode(False)
-    self._move([0,0,0,0,0,-extra_degrees])
+    self.send_message_and_wait_conf("G1C-"+str(extra_degrees))
 
   def calibrate_gripper(self):
     self.send_message_and_wait_conf("$H")

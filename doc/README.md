@@ -189,7 +189,7 @@ def main():
 main()
 ```
 
-Voici votre premier pick and place. La pince est dotée d'un capteur infrarouge. La fonction `r.close_gripper(35)` se referme jusqu'à ce que le capteur détecte quelque chose, et chaque doigt continue de se fermer durant 35 degrés supplémentaires (extra_angle). Vous pouvez modifier cette valeur en fonction de l'objet que vous voulez attraper. Si la pince sert l'objet trop fort, vous diminuez cette valeur et inversement.
+Voici votre premier pick and place. La fonction `r.close_gripper(10)` se referme jusqu'à la position envoyée en argument. S'il n'y a pas d'argument à close_gripper(), la pince se ferme à la position zéro. Vous pouvez modifier cette valeur en fonction de l'objet que vous voulez attraper. Si la pince sert l'objet trop fort, vous augmentez cette valeur et inversement.
 
 Bien sûr, il est plus utile de pouvoir définir soi-même ses positions.
 
